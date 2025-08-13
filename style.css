@@ -1,0 +1,589 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+    color: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    filter: brightness(0.5) contrast(1.2);
+    transition: transform 0.3s ease;
+}
+
+.hero:hover .hero-image {
+    transform: scale(1.05);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.7) 0%, rgba(255, 215, 0, 0.1) 50%, rgba(0, 0, 0, 0.7) 100%);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.hero-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: #FFD700;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+    animation: fadeInUp 1s ease-out;
+    background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 1s ease-out, shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-overlay p {
+    font-size: 1.3em;
+    color: #FFF;
+    max-width: 600px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.benefits {
+    padding: 60px 0;
+    text-align: center;
+    background: rgba(26, 26, 26, 0.5);
+    border-radius: 20px;
+    margin: 40px 0;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.benefits h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5em;
+    color: #FFD700;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.benefits h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.benefit-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.benefit-item:hover::before {
+    left: 100%;
+}
+
+.benefit-item:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+}
+
+.benefit-item .icon {
+    font-size: 2.5em;
+    color: #FFD700;
+    margin-right: 20px;
+    transition: transform 0.3s ease;
+}
+
+.benefit-item:hover .icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.benefit-item p {
+    font-size: 1.2em;
+    color: #FFF;
+    margin: 0;
+    font-weight: 400;
+}
+
+.cta {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(51, 51, 51, 0.9) 100%);
+    padding: 50px 30px;
+    text-align: center;
+    border-radius: 25px;
+    margin-top: 40px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    backdrop-filter: blur(15px);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.cta p {
+    font-size: 1.4em;
+    color: #FFF;
+    margin-bottom: 35px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+}
+
+.btn {
+    display: block;
+    width: 85%;
+    max-width: 320px;
+    margin: 20px auto;
+    padding: 18px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.4s ease;
+    font-size: 1.1em;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: 2px solid transparent;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn.primary {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    color: #000;
+    border: 2px solid #FFD700;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn.primary:hover {
+    background: linear-gradient(45deg, #FFA500, #FFD700);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+}
+
+.btn.secondary {
+    background: rgba(51, 51, 51, 0.8);
+    color: #FFD700;
+    border: 2px solid #FFD700;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+}
+
+.btn.secondary:hover {
+    background: rgba(255, 215, 0, 0.1);
+    color: #FFD700;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9em;
+    color: #888;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+    background: rgba(26, 26, 26, 0.3);
+}
+
+footer a {
+    color: #FFD700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #FFA500;
+    text-decoration: underline;
+}
+
+/* Responsividade aprimorada */
+@media (max-width: 768px) {
+    .hero {
+        height: 400px;
+    }
+    
+    .hero-overlay h1 {
+        font-size: 2.2em;
+    }
+
+    .hero-overlay p {
+        font-size: 1.1em;
+    }
+
+    .benefits {
+        padding: 40px 20px;
+        margin: 20px 0;
+    }
+
+    .benefits h2 {
+        font-size: 2em;
+    }
+
+    .benefit-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+    .benefit-item .icon {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .benefit-item p {
+        font-size: 1.1em;
+    }
+
+    .cta {
+        padding: 40px 20px;
+        margin-top: 30px;
+    }
+
+    .cta p {
+        font-size: 1.2em;
+    }
+
+    .btn {
+        width: 95%;
+        font-size: 1em;
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+        padding: 15px 0;
+    }
+
+    .hero {
+        height: 350px;
+        border-radius: 0 0 20px 20px;
+    }
+    
+    .hero-overlay h1 {
+        font-size: 1.8em;
+    }
+
+    .hero-overlay p {
+        font-size: 1em;
+    }
+
+    .benefits h2 {
+        font-size: 1.8em;
+    }
+
+    .benefit-item .icon {
+        font-size: 2em;
+    }
+
+    .benefit-item p {
+        font-size: 1em;
+    }
+
+    .cta p {
+        font-size: 1.1em;
+    }
+
+    .btn {
+        font-size: 0.95em;
+        padding: 14px 18px;
+    }
+}
+
+
+/* Estilos para o modal de agendamento */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    border: 2px solid #FFD700;
+    animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    color: #FFD700;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #FFD700;
+    font-size: 2em;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: #FFA500;
+}
+
+.modal-body p {
+    color: #FFF;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-buttons .btn {
+    margin: 0;
+    width: 100%;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Contador de visualizações */
+.view-counter {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    display: inline-block;
+}
+
+.view-counter span {
+    color: #FFD700;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* Partículas douradas */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #FFD700;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Efeitos de hover aprimorados */
+.hero-overlay h1:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.benefits h2:hover {
+    color: #FFA500;
+    transition: color 0.3s ease;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #FFA500, #FFD700);
+}
+
+/* Responsividade para o modal */
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .modal-header h3 {
+        font-size: 1.3em;
+    }
+    
+    .modal-buttons {
+        gap: 10px;
+    }
+}
+
